@@ -5,7 +5,8 @@ import { PalettePicker, ThemeToggle } from './components/Appearance.jsx';
 import {
   BasketIcon, BreadIcon, ChatIcon, DropIcon, FacebookIcon, InstagramIcon, JarIcon, PlateIcon, ShadeIcon, SpoonIcon, TeaIcon,
 } from './components/Icons.jsx';
-import { BRAND, SOCIAL } from './config.js';
+import Pricing from './components/Pricing.jsx';
+import { BRAND, OFFER, SOCIAL, orderHref } from './config.js';
 import { FAQ } from './content.js';
 import { useAppearance } from './theme.js';
 
@@ -65,6 +66,44 @@ function useHeroMotion() {
   return { tiltRef, scrolled };
 }
 
+// Phones: a bar at the bottom with the offer, once past the hero, out of the way while the
+// prices or the order section are on screen.
+function useStickyBar() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const seen = new Map();
+    const targets = ['prices', 'order'].map((id) => document.getElementById(id)).filter(Boolean);
+    const hero = document.querySelector('.hero');
+    if (hero) targets.push(hero);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => seen.set(e.target, e.isIntersecting));
+      const heroIn = hero && seen.get(hero);
+      const busy = ['prices', 'order'].some((id) => seen.get(document.getElementById(id)));
+      setShow(!heroIn && !busy);
+    }, { threshold: 0.12 });
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    document.body.classList.toggle('has-buybar', show);
+  }, [show]);
+  return show;
+}
+
+function BuyBar({ show }) {
+  return (
+    <div className={`buybar ${show ? 'buybar--show' : ''}`} aria-hidden={!show}>
+      <a className="buybar__offer" href="#prices" tabIndex={show ? 0 : -1}>
+        <b>عرض</b>
+        <span>مرطبانين <strong dir="ltr">${OFFER.price}</strong> <s dir="ltr">${OFFER.was}</s></span>
+      </a>
+      <a className="btn btn--fill buybar__cta" href={orderHref(OFFER)} target="_blank" rel="noopener noreferrer" tabIndex={show ? 0 : -1}>
+        اطلب هلّق
+      </a>
+    </div>
+  );
+}
+
 function Socials() {
   return (
     <div className="socials">
@@ -87,6 +126,7 @@ function Head({ kicker, title, sub, center }) {
 export default function App() {
   const { tiltRef, scrolled } = useHeroMotion();
   const { palette, setPalette, theme, toggleTheme } = useAppearance();
+  const showBar = useStickyBar();
 
   return (
     <>
@@ -97,10 +137,10 @@ export default function App() {
             {BRAND.name}
           </a>
           <nav className="nav__links" aria-label="الأقسام">
+            <a href="#prices">الأسعار</a>
             <a href="#inside">ما بداخله</a>
             <a href="#season">من الموسم</a>
-            <a href="#table">على السفرة</a>
-            <a href="#order">اطلب</a>
+            <a href="#faq">أسئلة</a>
           </nav>
           <div className="nav__tools">
             <Socials />
@@ -123,9 +163,15 @@ export default function App() {
                 {BRAND.tagline}. باذنجان بلدي محشي بالجوز والفليفلة الحمراء، مغمور بزيت الزيتون، ومحضّر باليد كما
                 تعلّمناه من بيوت جدّاتنا.
               </p>
-              <div className="actions">
-                <a className="btn btn--fill" href="#order">اطلب مرطبانك</a>
-                <a className="btn btn--ghost" href="#inside">شو في جوّا؟</a>
+              <div className="hero__buy">
+                <a className="offer-chip" href="#prices">
+                  <b>عرض</b>
+                  <span>مرطبانين بـ <strong dir="ltr">${OFFER.price}</strong> <s dir="ltr">${OFFER.was}</s></span>
+                </a>
+                <div className="actions">
+                  <a className="btn btn--fill" href="#prices">اطلب مرطبانك</a>
+                  <a className="btn btn--ghost" href="#inside">شو في جوّا؟</a>
+                </div>
               </div>
             </div>
             <div className="hero__stage">
@@ -133,6 +179,14 @@ export default function App() {
             </div>
           </div>
           <a href="#inside" className="hero__cue" aria-label="انزل"><i /></a>
+        </section>
+
+        {/* ── Prices ── */}
+        <section id="prices" className="section prices">
+          <div className="wrap">
+            <Head center kicker="الأسعار" title={<>اختار مرطبانك.</>} sub="خيارين بس، وكل واحد على أصوله." />
+            <Pricing />
+          </div>
         </section>
 
         {/* ── What's inside ── */}
@@ -228,7 +282,7 @@ export default function App() {
               ))}
             </ol>
             <div className="actions actions--center">
-              <a className="btn btn--fill" href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer"><InstagramIcon /> اطلب على إنستغرام</a>
+              <a className="btn btn--fill" href={orderHref(OFFER)} target="_blank" rel="noopener noreferrer"><InstagramIcon /> اطلب على إنستغرام</a>
               <a className="btn btn--ghost" href={SOCIAL.facebook} target="_blank" rel="noopener noreferrer"><FacebookIcon /> اطلب على فيسبوك</a>
             </div>
           </div>
@@ -254,6 +308,7 @@ export default function App() {
         </div>
       </footer>
 
+      <BuyBar show={showBar} />
       <PalettePicker palette={palette} setPalette={setPalette} theme={theme} onToggleTheme={toggleTheme} />
     </>
   );

@@ -3,7 +3,7 @@
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const ssr = await import(new URL('../dist-ssr/entry-server.js', import.meta.url));
-const { render, FAQ, BRAND, SOCIAL, SITE } = ssr;
+const { render, FAQ, BRAND, SOCIAL, SITE, PLANS } = ssr;
 
 const today = new Date().toISOString().slice(0, 10);
 const org = `${SITE.url}#org`;
@@ -45,6 +45,29 @@ const graph = {
       about: { '@id': org },
       primaryImageOfPage: `${SITE.url}og.png`,
       dateModified: today,
+    },
+    {
+      '@type': 'Product',
+      '@id': `${SITE.url}#makdous`,
+      name: `مكدوس ${BRAND.name}`,
+      alternateName: `${BRAND.latin} Makdous`,
+      description: 'مكدوس بيتي لبناني: باذنجان بلدي صغير محشي بالجوز والفليفلة الحمراء والثوم ومغمور بزيت الزيتون.',
+      image: [`${SITE.url}og.png`, `${SITE.url}icon-512.png`],
+      brand: { '@type': 'Brand', name: BRAND.name },
+      category: 'Food > Preserved vegetables',
+      countryOfOrigin: { '@type': 'Country', name: 'Lebanon' },
+      offers: PLANS.map((p) => ({
+        '@type': 'Offer',
+        name: `${p.title} (${p.kg} كغ)`,
+        price: p.price.toFixed(2),
+        priceCurrency: 'USD',
+        eligibleQuantity: { '@type': 'QuantitativeValue', value: p.jars, unitText: 'jar' },
+        availability: 'https://schema.org/InStock',
+        itemCondition: 'https://schema.org/NewCondition',
+        areaServed: { '@type': 'Country', name: 'Lebanon' },
+        url: `${SITE.url}#prices`,
+        seller: { '@id': org },
+      })),
     },
     {
       '@type': 'FAQPage',

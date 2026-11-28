@@ -4,7 +4,7 @@ import { renderToString } from 'react-dom/server';
 import App from './App.jsx';
 
 export { FAQ } from './content.js';
-export { BRAND, SOCIAL, SITE } from './config.js';
+export { BRAND, SOCIAL, SITE, PLANS } from './config.js';
 
 export function render() {
   return renderToString(<App />);

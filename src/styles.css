@@ -368,3 +368,105 @@ p { margin: 0; }
     .jar__sweep { display: none; }
     html { scroll-behavior: auto; }
 }
+
+/* ── Offer chip (hero) ───────────────────────────────────────────────── */
+.hero__buy { margin-top: 28px; }
+.hero__buy .actions { margin-top: 16px; }
+.offer-chip {
+    position: relative; overflow: hidden;
+    display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px;
+    text-decoration: none; font-size: .98rem;
+    color: var(--hero-text); background: color-mix(in srgb, var(--primary) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.offer-chip b { padding: 3px 12px; border-radius: 999px; font-size: .85rem; color: var(--on-primary); background: var(--primary); }
+.offer-chip strong { font-size: 1.1rem; }
+.offer-chip s, .buybar s { opacity: .55; font-size: .85em; }
+.offer-chip::after {
+    content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%);
+    animation: chip-shine 4.5s ease-in-out 3.6s infinite;
+}
+@keyframes chip-shine { 0% { transform: translateX(-120%); } 30%, 100% { transform: translateX(120%); } }
+
+/* ── Prices ──────────────────────────────────────────────────────────── */
+.prices .head { margin-bottom: clamp(40px, 5vw, 56px); }
+.plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 860px; margin: 0 auto; align-items: stretch; }
+.plan {
+    position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 40px 28px 28px; border-radius: 30px;
+    background: var(--surface); border: 1px solid var(--line);
+    transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.plan:hover { transform: translateY(-4px); }
+.plan--featured {
+    border: 2px solid var(--primary);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 9%, var(--surface)), var(--surface) 70%);
+    box-shadow: 0 30px 70px -34px color-mix(in srgb, var(--primary) 70%, transparent);
+}
+.plan__badge {
+    position: absolute; top: -15px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+    padding: 5px 18px; border-radius: 999px; font-size: .85rem; font-weight: 700;
+    color: var(--on-primary); background: var(--primary);
+    box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--primary) 80%, transparent);
+}
+.plan__jars { display: flex; justify-content: center; height: 66px; margin-bottom: 14px; color: var(--surface); }
+.mini-jar { width: 50px; height: 66px; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .18)); }
+.plan__jars .mini-jar:nth-child(1) { transform: rotate(-8deg); }
+.plan__jars .mini-jar:nth-child(2) { transform: rotate(8deg) translateY(4px); margin-inline-start: -10px; }
+.plan__jars .mini-jar:only-child { transform: none; }
+.plan__title { font-size: 1.35rem; }
+.plan__weight { color: var(--text-2); font-size: .95rem; }
+.plan__price { display: flex; align-items: baseline; justify-content: center; gap: 12px; margin-top: 10px; line-height: 1; }
+.plan__amount { font-size: clamp(3.4rem, 9vw, 4.2rem); font-weight: 800; letter-spacing: -0.02em; }
+.plan--featured .plan__amount { color: var(--primary); }
+.plan__amount small { font-size: .45em; vertical-align: super; margin-inline-end: 2px; }
+.plan__was { font-size: 1.4rem; color: var(--text-2); }
+.plan__save {
+    margin-top: 12px; padding: 4px 14px; border-radius: 999px; font-weight: 700; font-size: .9rem;
+    color: var(--text); background: color-mix(in srgb, var(--j3) 28%, transparent);
+}
+.plan__perks { list-style: none; margin: 20px 0 24px; padding: 0; display: grid; gap: 8px; text-align: start; width: 100%; max-width: 280px; }
+.plan__perks li { display: flex; gap: 10px; align-items: baseline; font-size: .96rem; color: var(--text-2); }
+.plan__perks li::before { content: "✓"; flex: none; font-weight: 800; color: var(--primary); }
+.plan__cta { margin-top: auto; width: 100%; justify-content: center; padding-block: 16px; font-size: 1.05rem; }
+.plans__note { margin-top: 22px; text-align: center; font-size: .88rem; color: var(--text-2); }
+
+/* ── Phones (most visitors) ──────────────────────────────────────────── */
+@media (max-width: 760px) {
+    .hero { padding: 84px 0 76px; }
+    .hero__stage { width: min(52vw, 220px); }
+    .hero__title { font-size: clamp(2.9rem, 13vw, 3.6rem); }
+    .hero__lede { font-size: 1rem; }
+    .hero__buy { margin-top: 20px; }
+    .hero .actions { flex-wrap: nowrap; }
+    .hero .actions .btn { flex: 1; justify-content: center; padding-inline: 14px; }
+
+    .section { padding: 72px 0; }
+    .prices { padding-top: 56px; }
+    .plans { grid-template-columns: 1fr; gap: 26px; }
+    .plan { padding: 36px 22px 22px; }
+}
+
+/* The sticky offer bar (phones only) */
+.buybar { display: none; }
+@media (max-width: 760px) {
+    .buybar {
+        position: fixed; z-index: 55; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom));
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 8px 8px 8px 8px; padding-inline-start: 14px; border-radius: 22px;
+        background: color-mix(in srgb, var(--surface) 90%, transparent); color: var(--text);
+        border: 1px solid var(--line);
+        -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+        box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .45);
+        transform: translateY(150%); transition: transform .45s var(--ease);
+    }
+    .buybar--show { transform: none; }
+    .buybar__offer { display: flex; align-items: center; gap: 8px; text-decoration: none; font-size: .95rem; white-space: nowrap; }
+    .buybar__offer b { padding: 2px 10px; border-radius: 999px; font-size: .8rem; color: var(--on-primary); background: var(--primary); }
+    .buybar__offer strong { font-size: 1.15rem; }
+    .buybar__cta { padding: 12px 20px; white-space: nowrap; }
+    body.has-buybar .picker { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 74px); }
+    .picker__fab span { display: none; }
+    .picker__fab { padding: 11px; }
+}

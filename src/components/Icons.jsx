@@ -24,6 +24,13 @@ export const FacebookIcon = () => (
   </svg>
 );
 
+export const WhatsAppIcon = () => (
+  <svg {...base}>
+    <path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z" />
+    <path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1-.4-2.4-1.8-2.8-2.8l.9-1-1-2z" fill="currentColor" stroke="none" />
+  </svg>
+);
+
 export const SunIcon = () => (
   <svg {...base}>
     <circle cx="12" cy="12" r="4" />
