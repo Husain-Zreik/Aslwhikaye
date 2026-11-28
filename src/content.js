@@ -1,14 +1,14 @@
 // The FAQ is shown on the page and written into the FAQPage structured data at build time
 // (scripts/prerender.mjs), from this one list, so the two always say the same words.
 // Keep every answer true of the product today (the jar label is the reference).
-import { BRAND, INGREDIENT_NAMES, PLANS } from './config.js';
+import { BRAND, INGREDIENT_NAMES, JAR_WEIGHT, PLANS } from './config.js';
 
 const [offer, single] = PLANS;
 
 export const FAQ = [
   {
     q: 'كم سعر مرطبان المكدوس؟',
-    a: `المرطبان ${single.kg} كغ بـ $${single.price}، وعرض المرطبانين (${offer.kg} كغ) بـ $${offer.price} بدل $${offer.was}.`,
+    a: `المرطبان (${JAR_WEIGHT}) بـ $${single.price}، وعرض المرطبانين (${offer.weight}) بـ $${offer.price} بدل $${offer.was}.`,
   },
   {
     q: 'من وين المكدوس؟',

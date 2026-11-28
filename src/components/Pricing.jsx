@@ -15,10 +15,10 @@ function Plan({ plan }) {
     <article className={`plan ${plan.featured ? 'plan--featured' : ''}`} aria-labelledby={`plan-${plan.id}`}>
       {plan.badge && <span className="plan__badge">{plan.badge}</span>}
       <div className="plan__jars" aria-hidden="true">
-        {Array.from({ length: plan.jars }, (_, i) => <img key={i} src="/jar-300.webp" alt="" width="300" height="586" loading="lazy" />)}
+        {Array.from({ length: plan.jars }, (_, i) => <img key={i} src="/jar-300.webp" alt="" width="300" height="587" loading="lazy" />)}
       </div>
       <h3 id={`plan-${plan.id}`} className="plan__title">{plan.title}</h3>
-      <p className="plan__weight">{plan.kg} كغ</p>
+      <p className="plan__weight">{plan.weight}</p>
       <p className="plan__price">
         <span className="plan__amount" dir="ltr"><small>$</small>{plan.price}</span>
         {plan.was && <s className="plan__was" dir="ltr" aria-label={`بدل ${plan.was} دولار`}>${plan.was}</s>}

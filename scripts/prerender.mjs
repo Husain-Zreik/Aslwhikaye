@@ -3,7 +3,7 @@
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const ssr = await import(new URL('../dist-ssr/entry-server.js', import.meta.url));
-const { render, FAQ, BRAND, SOCIAL, SITE, PLANS } = ssr;
+const { render, FAQ, BRAND, SOCIAL, SITE, PLANS, JAR_KG } = ssr;
 
 const today = new Date().toISOString().slice(0, 10);
 const org = `${SITE.url}#org`;
@@ -57,9 +57,10 @@ const graph = {
       brand: { '@type': 'Brand', name: BRAND.name },
       category: 'Food > Preserved vegetables',
       countryOfOrigin: { '@type': 'Country', name: 'Lebanon' },
+      weight: { '@type': 'QuantitativeValue', value: JAR_KG, unitCode: 'KGM' },
       offers: PLANS.map((p) => ({
         '@type': 'Offer',
-        name: `${p.title} (${p.jars} × ١ كغ)`,
+        name: `${p.title} (${p.weight})`,
         price: p.price.toFixed(2),
         priceCurrency: 'USD',
         eligibleQuantity: { '@type': 'QuantitativeValue', value: p.jars, unitText: 'jar' },

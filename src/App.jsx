@@ -3,7 +3,7 @@ import Pricing from './components/Pricing.jsx';
 import { Divider, Star, arabicNumber } from './components/Ornaments.jsx';
 import { ThemeToggle } from './components/Appearance.jsx';
 import { ArrowIcon, FacebookIcon, InstagramIcon } from './components/Icons.jsx';
-import { BRAND, OFFER, SOCIAL, orderHref } from './config.js';
+import { BRAND, JAR_WEIGHT, OFFER, SOCIAL, orderHref } from './config.js';
 import { FAQ } from './content.js';
 import { useTheme } from './theme.js';
 import { useBook } from './book.js';
@@ -81,9 +81,9 @@ export default function App() {
             <div className="cover__jar">
               <img
                 src="/jar.webp"
-                srcSet="/jar-300.webp 300w, /jar.webp 496w"
+                srcSet="/jar-300.webp 300w, /jar.webp 485w"
                 sizes="(max-width: 760px) 42vw, 300px"
-                width="496" height="968"
+                width="485" height="949"
                 alt="مرطبان مكدوس أصل وحكاية، مونة لبنانية تقليدية"
                 fetchpriority="high"
               />
@@ -117,7 +117,7 @@ export default function App() {
 
         {/* ── 2. Prices ── */}
         <Leaf id="prices" n={2} className="leaf--ledger" label="الأسعار">
-          <PageHead page="الأسعار" title="اختار مرطبانك." sub="كل مرطبان ١ كغ. الأسعار بالدولار." />
+          <PageHead page="الأسعار" title="اختار مرطبانك." sub={`كل مرطبان ${JAR_WEIGHT}. الأسعار بالدولار.`} />
           <Pricing />
         </Leaf>
 

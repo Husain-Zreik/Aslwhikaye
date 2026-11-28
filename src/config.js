@@ -30,28 +30,32 @@ export const SOCIAL = {
 // Set it: every order button opens WhatsApp with the chosen plan already written.
 export const WHATSAPP = '';
 
+// One jar weighs 1.3 to 1.6 kg; we say 1.5 kg.
+export const JAR_KG = 1.5;
+export const JAR_WEIGHT = '١.٥ كغ';
+
 // Prices in US dollars. `was` is what the same quantity costs at the single-jar price.
 export const PLANS = [
   {
     id: 'offer',
     title: 'مرطبانين',
     jars: 2,
-    kg: 2,
+    weight: `٢ × ${JAR_WEIGHT}`,
     price: 25,
     was: 30,
     badge: 'العرض',
     note: 'المرطبان بـ $12.5',
-    message: 'مرحبا، بدي عرض المرطبانين (٢ × ١ كغ) بـ $25',
+    message: `مرحبا، بدي عرض المرطبانين (٢ × ${JAR_WEIGHT}) بـ $25`,
     featured: true,
   },
   {
     id: 'single',
     title: 'مرطبان واحد',
     jars: 1,
-    kg: 1,
+    weight: JAR_WEIGHT,
     price: 15,
     note: 'للتجربة الأولى',
-    message: 'مرحبا، بدي مرطبان مكدوس واحد (١ كغ) بـ $15',
+    message: `مرحبا، بدي مرطبان مكدوس واحد (${JAR_WEIGHT}) بـ $15`,
   },
 ];
 
