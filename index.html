@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ar-LB" dir="rtl" data-palette="paper" data-theme="light">
+<html lang="ar-LB" dir="rtl" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>أصل وحكاية | مكدوس بيتي لبناني على أصوله</title>
-    <meta name="description" content="أصل وحكاية: مكدوس بيتي لبناني، باذنجان بلدي صغير محشي بالجوز والفليفلة الحمراء والثوم ومغمور بزيت الزيتون، محضّر باليد. اطلب مرطبانك عبر إنستغرام أو فيسبوك." />
+    <title>أصل وحكاية | مكدوس بيتي ومونة من جنوب لبنان</title>
+    <meta name="description" content="أصل وحكاية: مكدوس بيتي ومونة من جنوب لبنان (الخيام). باذنجان محشي بالجوز والفلفل الأحمر والثوم ومغمور بالزيت، من ديات الحج والججة. مرطبان ١ كغ بـ $15، ومرطبانين بـ $25." />
     <link rel="canonical" href="https://huzk.site/" />
     <link rel="alternate" hreflang="ar-LB" href="https://huzk.site/" />
     <link rel="alternate" hreflang="x-default" href="https://huzk.site/" />
@@ -14,16 +14,16 @@
 
     <!-- Where: Lebanon -->
     <meta name="geo.region" content="LB" />
-    <meta name="geo.placename" content="Lebanon" />
+    <meta name="geo.placename" content="Khiam, South Lebanon" />
     <meta name="language" content="Arabic" />
 
     <!-- Icons and the installable app -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#EFE2C5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1A140D" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#EFE6D3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1E1412" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-title" content="أصل وحكاية" />
     <meta name="application-name" content="أصل وحكاية" />
 
@@ -32,32 +32,31 @@
     <meta property="og:site_name" content="أصل وحكاية" />
     <meta property="og:locale" content="ar_LB" />
     <meta property="og:url" content="https://huzk.site/" />
-    <meta property="og:title" content="أصل وحكاية | مكدوس بيتي لبناني على أصوله" />
-    <meta property="og:description" content="باذنجان بلدي محشي بالجوز والفليفلة الحمراء، مغمور بزيت الزيتون، ومحضّر باليد." />
+    <meta property="og:title" content="أصل وحكاية | مكدوس بيتي ومونة من جنوب لبنان" />
+    <meta property="og:description" content="مونة من جنوب لبنان: باذنجان محشي بالجوز والفلفل الأحمر والثوم، مغمور بالزيت. مرطبانين بـ $25." />
     <meta property="og:image" content="https://huzk.site/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="مرطبان مكدوس أصل وحكاية" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="أصل وحكاية | مكدوس بيتي لبناني على أصوله" />
-    <meta name="twitter:description" content="باذنجان بلدي محشي بالجوز والفليفلة الحمراء، مغمور بزيت الزيتون، ومحضّر باليد." />
+    <meta name="twitter:title" content="أصل وحكاية | مكدوس بيتي ومونة من جنوب لبنان" />
+    <meta name="twitter:description" content="مونة من جنوب لبنان: باذنجان محشي بالجوز والفلفل الأحمر والثوم، مغمور بالزيت. مرطبانين بـ $25." />
     <meta name="twitter:image" content="https://huzk.site/og.png" />
 
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <!--jsonld-->
 
     <script>
-      // Palette and light/dark before the first paint (src/theme.js keeps them in step).
+      // Light or dark before the first paint (src/theme.js keeps it in step); html.js turns on
+      // the page-turn and reveal effects, which the prerendered page doesn't need to be readable.
       (function () {
-        var d = document.documentElement, ok = /^(paper|clay|tatreez)$/, p = 'paper', t, s;
+        var d = document.documentElement, t;
         d.classList.add('js');
-        try { s = localStorage.getItem('palette'); t = localStorage.getItem('theme'); } catch (e) {}
-        if (ok.test(s)) p = s;
-        var q = new URLSearchParams(location.search);
-        if (ok.test(q.get('palette'))) p = q.get('palette');
-        if (/^(light|dark)$/.test(q.get('theme'))) t = q.get('theme');
-        if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        d.dataset.palette = p; d.dataset.theme = t;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        var q = new URLSearchParams(location.search).get('theme');
+        if (/^(light|dark)$/.test(q)) t = q;
+        if (!/^(light|dark)$/.test(t)) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.dataset.theme = t;
       })();
     </script>
   </head>

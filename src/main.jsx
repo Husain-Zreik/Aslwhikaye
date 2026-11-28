@@ -1,14 +1,12 @@
 import React from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
-// Aref Ruqaa: titles (the old hand). Amiri: the story (a book's Naskh). Alexandria: buttons, prices.
-import '@fontsource/aref-ruqaa/arabic-400.css';
-import '@fontsource/aref-ruqaa/arabic-700.css';
-import '@fontsource/amiri/arabic-400.css';
-import '@fontsource/amiri/arabic-700.css';
-import '@fontsource/alexandria/arabic-400.css';
+// Like the jar label: a Naskh for the Arabic, spaced serif capitals for the Latin name.
+// Alexandria for prices and buttons (clear figures on phones).
+import '@fontsource/noto-naskh-arabic/arabic-400.css';
+import '@fontsource/noto-naskh-arabic/arabic-600.css';
+import '@fontsource/noto-naskh-arabic/arabic-700.css';
+import '@fontsource/cinzel/latin-500.css';
 import '@fontsource/alexandria/arabic-600.css';
-import '@fontsource/alexandria/arabic-800.css';
-import '@fontsource/alexandria/latin-400.css';
 import '@fontsource/alexandria/latin-600.css';
 import '@fontsource/alexandria/latin-800.css';
 import './palettes.css';

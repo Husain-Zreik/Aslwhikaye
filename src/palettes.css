@@ -1,88 +1,32 @@
-/* أصل وحكاية — the book's colours: village culture. Three palettes, each light (day, paper)
-   and dark (a book read by lantern light). <html data-palette data-theme> picks one.
+/* أصل وحكاية — the brand's colours, taken from the jar label (brand/label photo):
+   the wax seal's wine, the label's sage-cream paper, olive leaves, walnut, eggplant ink.
+   Light is the label in daylight; dark is the same jar on a walnut shelf at night.
    Every colour on the page comes from these tokens. */
 
-/* ── 1. ورق عتيق (Old paper): parchment, sepia ink, tatreez red — the default ── */
 :root,
-[data-palette="paper"][data-theme="light"] {
+[data-theme="light"] {
     color-scheme: light;
-    --bg: #F3E9D2; --bg-alt: #EADBBE; --surface: #FAF3E3; --line: #D9C6A1;
-    --text: #2F2216; --text-2: #6B5640;
-    --hero-bg: #EFE2C5; --hero-text: #2F2216; --hero-text-2: #6B5640;
-    --primary: #9E2A22; --on-primary: #FBF4E4;
-    --accent: #9A6B1E; --accent-2: #5B6236;
-    --deep: #2F2216; --deep-text: #F3E9D2; --deep-text-2: #CDBB98;
-    --grad: linear-gradient(90deg, #9E2A22, #7A3A1C 50%, #9A6B1E);
-    --a1: rgba(154, 107, 30, .22); --a2: rgba(158, 42, 34, .10); --a3: rgba(91, 98, 54, .16); --aura-blend: multiply;
-    --j1: #2F2216; --j2: #9E2A22; --j3: #B5832A; --lid: #5B6236; --shadow-o: .25;
-    --grain: .5; --stitch: #9E2A22;
+    --bg: #F2ECDD; --bg-alt: #E9E1C8; --surface: #F8F4E8; --line: #D9CFAF;
+    --text: #2E1E16; --text-2: #6A5A48;
+    --hero-bg: #EFE6D3; --hero-text: #2E1E16; --hero-text-2: #6A5A48;
+    --primary: #7A1F28; --on-primary: #F8F1E4;
+    --accent: #8C6A3A; --accent-2: #6E7B4A;
+    --deep: #5A1216; --deep-text: #F3EAD6; --deep-text-2: #DCC3B4;
+    --grad: linear-gradient(90deg, #7A1F28, #7A1F28);
+    --a1: rgba(110, 123, 74, .24); --a2: rgba(122, 31, 40, .10); --a3: rgba(185, 138, 85, .24); --aura-blend: multiply;
+    --j1: #2E1E16; --j2: #7A1F28; --j3: #B98A55; --lid: #6E7B4A; --shadow-o: .3;
+    --grain: .45; --stitch: #7A1F28;
 }
-[data-palette="paper"][data-theme="dark"] {
+[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #17120C; --bg-alt: #1F1810; --surface: #251D13; --line: #3D3021;
-    --text: #EFE3C8; --text-2: #B8A88A;
-    --hero-bg: #1A140D; --hero-text: #EFE3C8; --hero-text-2: #B8A88A;
-    --primary: #C9553E; --on-primary: #FFF6E6;
-    --accent: #D9A443; --accent-2: #9AA266;
-    --deep: #0F0B07; --deep-text: #EFE3C8; --deep-text-2: #B8A88A;
-    --grad: linear-gradient(90deg, #E9C27A, #D9A443 50%, #C9553E);
-    --a1: rgba(217, 164, 67, .30); --a2: rgba(201, 85, 62, .16); --a3: rgba(154, 162, 102, .12); --aura-blend: screen;
-    --j1: #EFE3C8; --j2: #D9A443; --j3: #C9553E; --lid: #3D3021; --shadow-o: .6;
-    --grain: .35; --stitch: #C9553E;
-}
-
-/* ── 2. طين وزيتون (Clay & olive): terracotta, olive groves, stone ─────────── */
-[data-palette="clay"][data-theme="light"] {
-    color-scheme: light;
-    --bg: #EFE2CC; --bg-alt: #E4D3B6; --surface: #F7EEDD; --line: #D3BF9C;
-    --text: #2B241A; --text-2: #66573F;
-    --hero-bg: #E9DBC1; --hero-text: #2B241A; --hero-text-2: #66573F;
-    --primary: #A4522F; --on-primary: #FFF8EC;
-    --accent: #8E6A1F; --accent-2: #55602F;
-    --deep: #2C3119; --deep-text: #F1E7D2; --deep-text-2: #C4BE9E;
-    --grad: linear-gradient(90deg, #55602F, #A4522F 55%, #B8892B);
-    --a1: rgba(85, 96, 47, .22); --a2: rgba(164, 82, 47, .14); --a3: rgba(184, 137, 43, .2); --aura-blend: multiply;
-    --j1: #2B241A; --j2: #A4522F; --j3: #55602F; --lid: #55602F; --shadow-o: .25;
-    --grain: .5; --stitch: #A4522F;
-}
-[data-palette="clay"][data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #15160D; --bg-alt: #1C1E12; --surface: #232617; --line: #363A24;
-    --text: #F1E7D2; --text-2: #B6AE92;
-    --hero-bg: #181A0F; --hero-text: #F1E7D2; --hero-text-2: #B6AE92;
-    --primary: #CF6A40; --on-primary: #FFF8EC;
-    --accent: #D7AE52; --accent-2: #9DAA62;
-    --deep: #0E0F08; --deep-text: #F1E7D2; --deep-text-2: #B6AE92;
-    --grad: linear-gradient(90deg, #B5C27A, #D7AE52 45%, #CF6A40);
-    --a1: rgba(157, 170, 98, .28); --a2: rgba(207, 106, 64, .18); --a3: rgba(215, 174, 82, .16); --aura-blend: screen;
-    --j1: #F1E7D2; --j2: #CF6A40; --j3: #9DAA62; --lid: #363A24; --shadow-o: .6;
-    --grain: .35; --stitch: #CF6A40;
-}
-
-/* ── 3. تطريز (Tatreez): linen, embroidery red, indigo thread ──────────────── */
-[data-palette="tatreez"][data-theme="light"] {
-    color-scheme: light;
-    --bg: #F6EFE4; --bg-alt: #ECE2D2; --surface: #FCF8F1; --line: #DCCFBB;
-    --text: #1F1A24; --text-2: #5E5562;
-    --hero-bg: #F1E8DA; --hero-text: #1F1A24; --hero-text-2: #5E5562;
-    --primary: #8E1B2B; --on-primary: #FFF7EE;
-    --accent: #2F3A66; --accent-2: #8A6A24;
-    --deep: #1B2040; --deep-text: #F6EFE4; --deep-text-2: #C3C2D3;
-    --grad: linear-gradient(90deg, #8E1B2B, #5A2448 50%, #2F3A66);
-    --a1: rgba(142, 27, 43, .14); --a2: rgba(47, 58, 102, .14); --a3: rgba(176, 138, 58, .18); --aura-blend: multiply;
-    --j1: #1F1A24; --j2: #8E1B2B; --j3: #2F3A66; --lid: #2F3A66; --shadow-o: .22;
-    --grain: .45; --stitch: #8E1B2B;
-}
-[data-palette="tatreez"][data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #11132A; --bg-alt: #171A35; --surface: #1D2140; --line: #2E3360;
-    --text: #F3ECE0; --text-2: #B3B1C8;
-    --hero-bg: #12142C; --hero-text: #F3ECE0; --hero-text-2: #B3B1C8;
-    --primary: #D44A5E; --on-primary: #FFF7EE;
-    --accent: #D9B25E; --accent-2: #8F9AD6;
-    --deep: #0A0B1C; --deep-text: #F3ECE0; --deep-text-2: #B3B1C8;
-    --grad: linear-gradient(90deg, #F0CF84, #D9B25E 40%, #D44A5E);
-    --a1: rgba(143, 154, 214, .22); --a2: rgba(212, 74, 94, .18); --a3: rgba(217, 178, 94, .14); --aura-blend: screen;
-    --j1: #F3ECE0; --j2: #D44A5E; --j3: #D9B25E; --lid: #2E3360; --shadow-o: .6;
-    --grain: .3; --stitch: #D44A5E;
+    --bg: #1A1210; --bg-alt: #221815; --surface: #2A1E1A; --line: #3E2E28;
+    --text: #F1E8D6; --text-2: #BFAE98;
+    --hero-bg: #1E1412; --hero-text: #F1E8D6; --hero-text-2: #BFAE98;
+    --primary: #B5414B; --on-primary: #FFF6EC;
+    --accent: #D2A86B; --accent-2: #9FAE78;
+    --deep: #120B0A; --deep-text: #F1E8D6; --deep-text-2: #BFAE98;
+    --grad: linear-gradient(90deg, #E9CFA4, #D2A86B);
+    --a1: rgba(159, 174, 120, .2); --a2: rgba(181, 65, 75, .2); --a3: rgba(210, 168, 107, .18); --aura-blend: screen;
+    --j1: #F1E8D6; --j2: #B5414B; --j3: #D2A86B; --lid: #3E2E28; --shadow-o: .7;
+    --grain: .3; --stitch: #B5414B;
 }

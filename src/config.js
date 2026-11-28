@@ -1,9 +1,15 @@
-// Brand details in one place.
+// Brand details in one place (as printed on the jar label).
 export const BRAND = {
   name: 'أصل وحكاية',
-  latin: 'Asl w Hikaye',
-  tagline: 'مكدوس بيتي على أصوله',
+  latin: 'Asl wa Hikayeh',
+  tagline: 'مونة من جنوب لبنان',
+  place: 'الخيام',
+  placeLatin: 'Al-Khiyam',
+  hands: 'من ديات الحج والججة',
 };
+
+// The ingredients, in the label's order.
+export const INGREDIENT_NAMES = ['باذنجان', 'جوز', 'ثوم', 'فلفل أحمر', 'ملح', 'زيت'];
 
 export const SITE = {
   url: 'https://huzk.site/',
@@ -27,13 +33,13 @@ export const WHATSAPP = '';
 export const PLANS = [
   {
     id: 'offer',
-    title: 'عرض المرطبانين',
+    title: 'مرطبانين',
     jars: 2,
     kg: 2,
     price: 25,
     was: 30,
-    badge: 'الأكثر طلبًا',
-    perks: ['مرطبانين، كل واحد ١ كغ', 'المرطبان بـ $12.5 بدل $15', 'واحد إلك وواحد هدية'],
+    badge: 'العرض',
+    note: 'المرطبان بـ $12.5',
     message: 'مرحبا، بدي عرض المرطبانين (٢ × ١ كغ) بـ $25',
     featured: true,
   },
@@ -43,7 +49,7 @@ export const PLANS = [
     jars: 1,
     kg: 1,
     price: 15,
-    perks: ['مرطبان ١ كغ', 'مكدوس بيتي بالجوز وزيت الزيتون', 'للتجربة الأولى'],
+    note: 'للتجربة الأولى',
     message: 'مرحبا، بدي مرطبان مكدوس واحد (١ كغ) بـ $15',
   },
 ];
