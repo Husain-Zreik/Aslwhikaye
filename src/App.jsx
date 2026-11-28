@@ -1,20 +1,38 @@
 import { useEffect, useRef, useState } from 'react';
 import MakdousJar from './components/MakdousJar.jsx';
-import { FacebookIcon, InstagramIcon, LeafIcon, NutIcon, PepperIcon, DropIcon } from './components/Icons.jsx';
+import Anatomy from './components/Anatomy.jsx';
+import { PalettePicker, ThemeToggle } from './components/Appearance.jsx';
+import {
+  BasketIcon, BreadIcon, ChatIcon, DropIcon, FacebookIcon, InstagramIcon, JarIcon, PlateIcon, ShadeIcon, SpoonIcon, TeaIcon,
+} from './components/Icons.jsx';
 import { BRAND, SOCIAL } from './config.js';
+import { useAppearance } from './theme.js';
 
-const FEATURES = [
-  { icon: LeafIcon, title: 'باذنجان بلدي صغير', text: 'نختار حبات الباذنجان البلدي الصغيرة واحدة واحدة، ونسلقها ونكبسها بالملح حتى تصفى تمامًا.' },
-  { icon: NutIcon, title: 'جوز حقيقي، بكرم', text: 'حشوة غنية بالجوز المحمّص، بلا فستق ولا بدائل. اللقمة الأولى تقول كل شيء.' },
-  { icon: PepperIcon, title: 'فليفلة حمراء وثوم', text: 'فليفلة حمراء مطحونة مع الثوم والملح بالميزان، حرارة لطيفة تفتح الشهية.' },
-  { icon: DropIcon, title: 'مغمور بزيت الزيتون', text: 'كل مرطبان مغمور بزيت زيتون بكر، يحفظ المكدوس ويزيد طعمه عمقًا مع الأيام.' },
+const SEASON = [
+  { when: 'آخر الصيف', title: 'نختار الباذنجان', text: 'حبات بلدية صغيرة ومتساوية، من موسمها.' },
+  { when: 'اليوم الأول', title: 'نسلقه', text: 'على نار هادئة حتى يطرى دون أن يتفتّت.' },
+  { when: 'يوم كامل', title: 'نكبسه', text: 'بالملح وتحت الثقل، حتى يخرج ماؤه المرّ.' },
+  { when: 'باليد', title: 'نحشوه', text: 'نشقّ كل حبة ونملؤها بالجوز والفليفلة والثوم.' },
+  { when: 'أيام وأسابيع', title: 'نعتّقه', text: 'نرصّه في المرطبان، نغمره بالزيت، ونتركه يرتاح.' },
 ];
 
-const STEPS = [
-  { n: '١', title: 'السلق', text: 'نسلق الباذنجان على نار هادئة حتى يطرى دون أن يتفتّت.' },
-  { n: '٢', title: 'الكبس', text: 'يُملّح ويُكبس تحت الثقل يومًا كاملًا ليخرج ماؤه المرّ.' },
-  { n: '٣', title: 'الحشو', text: 'نشقّ كل حبة ونحشوها باليد بالجوز والفليفلة والثوم.' },
-  { n: '٤', title: 'التعتيق', text: 'نرصّه في المرطبان ونغمره بالزيت، ويرتاح حتى ينضج طعمه.' },
+const TABLE = [
+  { icon: BreadIcon, title: 'فطور الصباح', text: 'حبة مكدوس على رغيف ساخن، وما في أطيب.' },
+  { icon: PlateIcon, title: 'مع اللبنة والزيتون', text: 'نجمة صحن المازة وسفرة العائلة.' },
+  { icon: TeaIcon, title: 'مع كاسة شاي', text: 'العشاء الخفيف اللي ما بيخيب.' },
+  { icon: BasketIcon, title: 'زوادة الطريق', text: 'سندويشة مكدوس للمدرسة والشغل والرحلة.' },
+];
+
+const KEEP = [
+  { icon: DropIcon, text: 'خلّي الحبات مغمورة بالزيت دائمًا.' },
+  { icon: SpoonIcon, text: 'استعمل ملعقة نظيفة وناشفة.' },
+  { icon: ShadeIcon, text: 'احفظه بمكان بارد بعيد عن الشمس، وبالبراد بعد الفتح.' },
+];
+
+const ORDER = [
+  { icon: ChatIcon, title: 'راسلنا', text: 'على إنستغرام أو فيسبوك.' },
+  { icon: JarIcon, title: 'حدّد طلبك', text: 'عدد المرطبانات ومكان التسليم.' },
+  { icon: BasketIcon, title: 'استلم مونتك', text: 'نجهّز طلبك ونتفق معك على موعد التسليم.' },
 ];
 
 function useHeroMotion() {
@@ -22,18 +40,19 @@ function useHeroMotion() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
+    // A link to a section (huzk.site/#order): the page renders after the browser looked for the anchor.
+    const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.6);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-
     const onMove = (e) => {
       const el = tiltRef.current;
       if (!el || reduce) return;
-      const x = e.clientX / window.innerWidth - 0.5;
-      const y = e.clientY / window.innerHeight - 0.5;
-      el.style.setProperty('--ry', `${x * 14}deg`);
-      el.style.setProperty('--rx', `${-y * 10}deg`);
+      el.style.setProperty('--ry', `${(e.clientX / window.innerWidth - 0.5) * 14}deg`);
+      el.style.setProperty('--rx', `${-(e.clientY / window.innerHeight - 0.5) * 10}deg`);
     };
     window.addEventListener('pointermove', onMove, { passive: true });
     return () => {
@@ -45,21 +64,28 @@ function useHeroMotion() {
   return { tiltRef, scrolled };
 }
 
-function Socials({ className = '' }) {
+function Socials() {
   return (
-    <div className={`socials ${className}`}>
-      <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" aria-label="إنستغرام">
-        <InstagramIcon />
-      </a>
-      <a href={SOCIAL.facebook} target="_blank" rel="noopener noreferrer" aria-label="فيسبوك">
-        <FacebookIcon />
-      </a>
+    <div className="socials">
+      <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" aria-label="إنستغرام"><InstagramIcon /></a>
+      <a href={SOCIAL.facebook} target="_blank" rel="noopener noreferrer" aria-label="فيسبوك"><FacebookIcon /></a>
     </div>
+  );
+}
+
+function Head({ kicker, title, sub, center }) {
+  return (
+    <header className={`head ${center ? 'head--center' : ''}`}>
+      <p className="kicker">{kicker}</p>
+      <h2>{title}</h2>
+      {sub && <p className="head__sub">{sub}</p>}
+    </header>
   );
 }
 
 export default function App() {
   const { tiltRef, scrolled } = useHeroMotion();
+  const { palette, setPalette, theme, toggleTheme } = useAppearance();
 
   return (
     <>
@@ -67,74 +93,64 @@ export default function App() {
         <div className="nav__inner">
           <a href="#top" className="nav__brand">{BRAND.name}</a>
           <nav className="nav__links" aria-label="الأقسام">
-            <a href="#product">المكدوس</a>
-            <a href="#story">الحكاية</a>
+            <a href="#inside">ما بداخله</a>
+            <a href="#season">من الموسم</a>
+            <a href="#table">على السفرة</a>
             <a href="#order">اطلب</a>
           </nav>
-          <Socials />
+          <div className="nav__tools">
+            <Socials />
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
+          </div>
         </div>
       </header>
 
       <main id="top">
+        {/* ── Hero ── */}
         <section className="hero" aria-labelledby="hero-title">
-          <div className="hero__aura" aria-hidden="true"><i /><i /><i /></div>
+          <div className="aura" aria-hidden="true"><i /><i /><i /></div>
           <div className="hero__grid">
             <div className="hero__copy">
-              <p className="eyebrow">{BRAND.latin} · منتجنا الأول</p>
-              <h1 id="hero-title" className="hero__title">
-                <span className="grad-text">{BRAND.name}</span>
-              </h1>
+              <p className="kicker">{BRAND.latin} · منتجنا الأول</p>
+              <h1 id="hero-title" className="hero__title"><span className="grad-text">{BRAND.name}</span></h1>
               <p className="hero__lede">
-                {BRAND.tagline}. باذنجان بلدي محشي بالجوز والفليفلة الحمراء، مغمور بزيت الزيتون، ومحضّر باليد
-                كما تعلّمناه من بيوت جدّاتنا.
+                {BRAND.tagline}. باذنجان بلدي محشي بالجوز والفليفلة الحمراء، مغمور بزيت الزيتون، ومحضّر باليد كما
+                تعلّمناه من بيوت جدّاتنا.
               </p>
               <div className="actions">
-                <a className="btn btn--fill" href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer">
-                  اطلب مرطبانك
-                </a>
-                <a className="btn btn--ghost" href="#story">اقرأ الحكاية</a>
+                <a className="btn btn--fill" href="#order">اطلب مرطبانك</a>
+                <a className="btn btn--ghost" href="#inside">شو في جوّا؟</a>
               </div>
             </div>
             <div className="hero__stage">
-              <div className="hero__tilt" ref={tiltRef}>
-                <MakdousJar />
-              </div>
+              <div className="hero__tilt" ref={tiltRef}><MakdousJar /></div>
             </div>
           </div>
-          <a href="#product" className="hero__cue" aria-label="انزل إلى المكدوس"><i /></a>
+          <a href="#inside" className="hero__cue" aria-label="انزل"><i /></a>
         </section>
 
-        <section id="product" className="section">
+        {/* ── What's inside ── */}
+        <section id="inside" className="section">
           <div className="wrap">
-            <h2 className="split">
-              مكدوس واحد. <span>ولا تنازل في أي تفصيل.</span>
-            </h2>
-            <div className="bento">
-              {FEATURES.map(({ icon: Icon, title, text }, i) => (
-                <article key={title} className={`tile ${i === 0 || i === 3 ? 'tile--wide' : ''}`}>
-                  <span className="tile__icon"><Icon /></span>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </article>
-              ))}
-            </div>
+            <Head kicker="ما بداخل المرطبان" title="خمسة مكوّنات. ولا شيء غيرها." sub="مرّر على المكوّن لترى مكانه في حبة المكدوس." />
+            <Anatomy />
           </div>
         </section>
 
-        <section id="story" className="band">
-          <div className="hero__aura hero__aura--band" aria-hidden="true"><i /><i /><i /></div>
+        {/* ── From the season to the jar ── */}
+        <section id="season" className="band">
+          <div className="aura aura--band" aria-hidden="true"><i /><i /><i /></div>
           <div className="wrap">
-            <h2 className="split split--band">
-              لكل مرطبان أصل، <span className="grad-text">ولكل لقمة حكاية.</span>
-            </h2>
-            <p className="band__lede">
-              المكدوس عندنا ليس منتجًا من خط إنتاج. هو موسم كامل من السلق والكبس والحشو والانتظار، نعيده كل مرة
-              بالصبر نفسه.
-            </p>
-            <ol className="steps">
-              {STEPS.map((s) => (
-                <li key={s.n} className="step">
-                  <span className="step__n">{s.n}</span>
+            <Head
+              kicker="من الموسم إلى المرطبان"
+              title={<>لكل مرطبان أصل، <span className="grad-text">ولكل لقمة حكاية.</span></>}
+              sub="المكدوس عندنا ليس خط إنتاج. هو موسم كامل من الصبر، نعيده كل مرة بالطريقة نفسها."
+            />
+            <ol className="season">
+              {SEASON.map((s, i) => (
+                <li key={s.title} className="season__step" style={{ '--i': i }}>
+                  <span className="season__dot" aria-hidden="true" />
+                  <span className="season__when">{s.when}</span>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
                 </li>
@@ -143,19 +159,56 @@ export default function App() {
           </div>
         </section>
 
-        <section id="order" className="section closing">
+        {/* ── On the table ── */}
+        <section id="table" className="section">
           <div className="wrap">
-            <h2 className="split split--center">
-              جاهز لأول لقمة؟ <span>راسلنا واطلب مرطبانك.</span>
-            </h2>
-            <p className="closing__lede">نستقبل الطلبات عبر إنستغرام وفيسبوك، ونجهّز كل طلب طازجًا.</p>
+            <Head kicker="على السفرة" title="من الفطور للعشاء." sub="المكدوس ضيف كل وجبة. هيك منحبّه:" />
+            <div className="table">
+              {TABLE.map(({ icon: Icon, title, text }) => (
+                <article key={title} className="dish">
+                  <span className="dish__icon"><Icon /></span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Keeping it ── */}
+        <section id="keep" className="section section--alt">
+          <div className="wrap keep">
+            <div className="keep__copy">
+              <Head kicker="بعد ما يوصلك" title="كيف تحافظ على طعمه؟" sub="المكدوس بيعيش طويلًا إذا انتبهت لثلاثة أشياء." />
+            </div>
+            <div className="label-card">
+              <p className="label-card__brand">{BRAND.name}</p>
+              <ul>
+                {KEEP.map(({ icon: Icon, text }) => (
+                  <li key={text}><span className="label-card__icon"><Icon /></span>{text}</li>
+                ))}
+              </ul>
+              <p className="label-card__foot">باذنجان · جوز · فليفلة حمراء · ثوم · ملح · زيت زيتون</p>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Order ── */}
+        <section id="order" className="section order">
+          <div className="wrap">
+            <Head center kicker="اطلب" title="مرطبانك بثلاث خطوات." />
+            <ol className="order__steps">
+              {ORDER.map(({ icon: Icon, title, text }, i) => (
+                <li key={title} className="order__step">
+                  <span className="order__icon"><Icon /><b>{['١', '٢', '٣'][i]}</b></span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
             <div className="actions actions--center">
-              <a className="btn btn--fill" href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer">
-                <InstagramIcon /> إنستغرام
-              </a>
-              <a className="btn btn--ghost" href={SOCIAL.facebook} target="_blank" rel="noopener noreferrer">
-                <FacebookIcon /> فيسبوك
-              </a>
+              <a className="btn btn--fill" href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer"><InstagramIcon /> اطلب على إنستغرام</a>
+              <a className="btn btn--ghost" href={SOCIAL.facebook} target="_blank" rel="noopener noreferrer"><FacebookIcon /> اطلب على فيسبوك</a>
             </div>
           </div>
         </section>
@@ -171,6 +224,8 @@ export default function App() {
           <p className="footer__copy">© {new Date().getFullYear()} {BRAND.name} · {BRAND.latin}</p>
         </div>
       </footer>
+
+      <PalettePicker palette={palette} setPalette={setPalette} theme={theme} onToggleTheme={toggleTheme} />
     </>
   );
 }

@@ -38,11 +38,9 @@ export default function MakdousJar() {
     <svg className="jar" viewBox="0 0 320 400" role="img" aria-label="مرطبان مكدوس أصل وحكاية">
       <defs>
         <linearGradient id="jar-stroke" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#7C6CF7" />
-          <stop offset=".3" stopColor="#CE54DA" />
-          <stop offset=".45" stopColor="#E952C6" />
-          <stop offset=".7" stopColor="#FF6184" />
-          <stop offset="1" stopColor="#FF9B3B" />
+          <stop offset="0" style={{ stopColor: 'var(--j1)' }} />
+          <stop offset=".55" style={{ stopColor: 'var(--j2)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--j3)' }} />
         </linearGradient>
         <radialGradient id="egg-skin" cx=".35" cy=".3" r=".8">
           <stop offset="0" stopColor="#8a55c9" />
@@ -94,15 +92,15 @@ export default function MakdousJar() {
       <path className="draw draw--neck" d="M100 98 L220 98" pathLength="1" stroke="url(#jar-stroke)" strokeWidth="3" strokeLinecap="round" />
 
       <g className="jar__lid">
-        <path d={LID} fill="#13111c" />
+        <path d={LID} style={{ fill: 'var(--lid)' }} />
         <path className="draw draw--lid" d={LID} pathLength="1" fill="none" stroke="url(#jar-stroke)" strokeWidth="5" strokeLinejoin="round" />
         {[52, 62, 72].map((y, i) => (
           <path key={y} className="draw draw--ridge" style={{ '--d': `${1.5 + i * 0.12}s` }} d={`M100 ${y} L220 ${y}`} pathLength="1" stroke="url(#jar-stroke)" strokeWidth="2" strokeLinecap="round" opacity=".6" />
         ))}
       </g>
 
-      <circle className="jar__dot jar__dot--start" cx="58" cy="334" r="5" fill="#7C6CF7" />
-      <circle className="jar__dot jar__dot--end" cx="262" cy="152" r="5" fill="#FF9B3B" />
+      <circle className="jar__dot jar__dot--start" cx="58" cy="334" r="5" style={{ fill: 'var(--j1)' }} />
+      <circle className="jar__dot jar__dot--end" cx="262" cy="152" r="5" style={{ fill: 'var(--j3)' }} />
     </svg>
   );
 }

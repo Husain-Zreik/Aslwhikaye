@@ -1,0 +1,108 @@
+/* Four palettes taken from the product (eggplant skin, red-pepper filling, walnut, olive oil,
+   the cream jar label), each in light and dark. <html data-palette data-theme> picks one.
+   Every colour on the page comes from these tokens. */
+
+/* ── 1. Mouneh Pantry (مونة البيت) — the default ───────────────────────── */
+:root,
+[data-palette="pantry"][data-theme="light"] {
+    color-scheme: light;
+    --bg: #F7F0E3; --bg-alt: #EFE4D2; --surface: #FFF9EF; --line: #E2D3BC;
+    --text: #2B1A1F; --text-2: #6E5A55;
+    --hero-bg: #F3E7D3; --hero-text: #2B1A1F; --hero-text-2: #6E5A55;
+    --primary: #B23A2B; --on-primary: #fff;
+    --accent: #A87B1F; --accent-2: #5E6B2F;
+    --deep: #3B1F3F; --deep-text: #F7EDE0; --deep-text-2: #CDB9B4;
+    --grad: linear-gradient(90deg, #6B2F6E, #B23A2B 55%, #C99A2E);
+    --a1: rgba(107, 47, 110, .22); --a2: rgba(178, 58, 43, .16); --a3: rgba(201, 154, 46, .28); --aura-blend: multiply;
+    --j1: #6B2F6E; --j2: #B23A2B; --j3: #C99A2E; --lid: #3B1F3F; --shadow-o: .22;
+}
+[data-palette="pantry"][data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #160B18; --bg-alt: #1E1121; --surface: #251628; --line: #3A2A3C;
+    --text: #F7EDE0; --text-2: #BBA9A6;
+    --hero-bg: #1E0F21; --hero-text: #F7EDE0; --hero-text-2: #BBA9A6;
+    --primary: #C9473A; --on-primary: #fff;
+    --accent: #D9AC45; --accent-2: #8E9C55;
+    --deep: #2A1530; --deep-text: #F7EDE0; --deep-text-2: #BBA9A6;
+    --grad: linear-gradient(90deg, #C58BC8, #E0604E 55%, #E3B652);
+    --a1: rgba(124, 60, 128, .45); --a2: rgba(178, 58, 43, .32); --a3: rgba(201, 154, 46, .26); --aura-blend: screen;
+    --j1: #C58BC8; --j2: #E0604E; --j3: #E3B652; --lid: #120814; --shadow-o: .55;
+}
+
+/* ── 2. Eggplant & Gold (باذنجان وذهب) ──────────────────────────────────── */
+[data-palette="gold"][data-theme="light"] {
+    color-scheme: light;
+    --bg: #FBF6EC; --bg-alt: #F3EBDB; --surface: #FFFDF7; --line: #E6DAC6;
+    --text: #24122A; --text-2: #6D5C70;
+    --hero-bg: #F6EEDF; --hero-text: #24122A; --hero-text-2: #6D5C70;
+    --primary: #5B2A6E; --on-primary: #fff;
+    --accent: #9A7020; --accent-2: #A8323E;
+    --deep: #24122A; --deep-text: #F5EBDD; --deep-text-2: #C8B8C2;
+    --grad: linear-gradient(90deg, #5B2A6E, #8E3F7A 45%, #B8892B);
+    --a1: rgba(91, 42, 110, .22); --a2: rgba(168, 50, 62, .12); --a3: rgba(212, 163, 65, .3); --aura-blend: multiply;
+    --j1: #5B2A6E; --j2: #A8323E; --j3: #D4A341; --lid: #24122A; --shadow-o: .22;
+}
+[data-palette="gold"][data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #140A17; --bg-alt: #1C1020; --surface: #241428; --line: #382840;
+    --text: #F5EBDD; --text-2: #B8A8B4;
+    --hero-bg: #140A17; --hero-text: #F5EBDD; --hero-text-2: #B8A8B4;
+    --primary: #D4A341; --on-primary: #24122A;
+    --accent: #E8C15A; --accent-2: #C24B57;
+    --deep: #1E1023; --deep-text: #F5EBDD; --deep-text-2: #B8A8B4;
+    --grad: linear-gradient(90deg, #F0CF72, #D4A341 50%, #B8732E);
+    --a1: rgba(91, 42, 110, .6); --a2: rgba(168, 50, 62, .25); --a3: rgba(212, 163, 65, .24); --aura-blend: screen;
+    --j1: #F0CF72; --j2: #D4A341; --j3: #B8732E; --lid: #0E0610; --shadow-o: .6;
+}
+
+/* ── 3. Olive & Terracotta (زيتون وفخّار) ───────────────────────────────── */
+[data-palette="olive"][data-theme="light"] {
+    color-scheme: light;
+    --bg: #FAF3E6; --bg-alt: #F0E6D2; --surface: #FFFAF0; --line: #E3D6BC;
+    --text: #2E2418; --text-2: #6E604C;
+    --hero-bg: #F1E8D4; --hero-text: #2E2418; --hero-text-2: #6E604C;
+    --primary: #B44E28; --on-primary: #fff;
+    --accent: #9C7420; --accent-2: #4A5A2A;
+    --deep: #2A2E17; --deep-text: #F4ECDC; --deep-text-2: #C2BBA3;
+    --grad: linear-gradient(90deg, #4A5A2A, #C4572E 55%, #D9A441);
+    --a1: rgba(74, 90, 42, .24); --a2: rgba(196, 87, 46, .16); --a3: rgba(217, 164, 65, .3); --aura-blend: multiply;
+    --j1: #4A5A2A; --j2: #C4572E; --j3: #D9A441; --lid: #2A2E17; --shadow-o: .22;
+}
+[data-palette="olive"][data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #15170C; --bg-alt: #1C1F11; --surface: #242816; --line: #343823;
+    --text: #F4ECDC; --text-2: #B5AC95;
+    --hero-bg: #1A1D0F; --hero-text: #F4ECDC; --hero-text-2: #B5AC95;
+    --primary: #D2653A; --on-primary: #fff;
+    --accent: #E0B04F; --accent-2: #9AAA62;
+    --deep: #23271A; --deep-text: #F4ECDC; --deep-text-2: #B5AC95;
+    --grad: linear-gradient(90deg, #A9BA6A, #E0B04F 45%, #D2653A);
+    --a1: rgba(110, 130, 60, .42); --a2: rgba(196, 87, 46, .28); --a3: rgba(217, 164, 65, .26); --aura-blend: screen;
+    --j1: #A9BA6A; --j2: #E0B04F; --j3: #D2653A; --lid: #10120A; --shadow-o: .6;
+}
+
+/* ── 4. Clean Modern (عصري) ─────────────────────────────────────────────── */
+[data-palette="modern"][data-theme="light"] {
+    color-scheme: light;
+    --bg: #FFFFFF; --bg-alt: #F6F3F7; --surface: #FFFFFF; --line: #E8E2EA;
+    --text: #1F1722; --text-2: #6F6472;
+    --hero-bg: #F6F3F7; --hero-text: #1F1722; --hero-text-2: #6F6472;
+    --primary: #C0392B; --on-primary: #fff;
+    --accent: #6B2F6E; --accent-2: #6B2F6E;
+    --deep: #2D1530; --deep-text: #F7F0F7; --deep-text-2: #C9BDCB;
+    --grad: linear-gradient(90deg, #6B2F6E, #6B2F6E);
+    --a1: rgba(107, 47, 110, .12); --a2: rgba(192, 57, 43, .06); --a3: rgba(107, 47, 110, .06); --aura-blend: multiply;
+    --j1: #6B2F6E; --j2: #6B2F6E; --j3: #C0392B; --lid: #2D1530; --shadow-o: .18;
+}
+[data-palette="modern"][data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0E0A10; --bg-alt: #161118; --surface: #1C161F; --line: #2C2430;
+    --text: #F4EFF5; --text-2: #A79DAA;
+    --hero-bg: #1A0E1C; --hero-text: #F4EFF5; --hero-text-2: #A79DAA;
+    --primary: #D9483A; --on-primary: #fff;
+    --accent: #C9A0CC; --accent-2: #C9A0CC;
+    --deep: #1C1020; --deep-text: #F4EFF5; --deep-text-2: #A79DAA;
+    --grad: linear-gradient(90deg, #F2E6F3, #F2E6F3);
+    --a1: rgba(107, 47, 110, .42); --a2: rgba(192, 57, 43, .12); --a3: rgba(107, 47, 110, .1); --aura-blend: screen;
+    --j1: #E8D9EA; --j2: #C9A0CC; --j3: #D9483A; --lid: #0A060B; --shadow-o: .6;
+}

@@ -5,6 +5,7 @@ import '@fontsource/alexandria/arabic-600.css';
 import '@fontsource/alexandria/arabic-800.css';
 import '@fontsource/alexandria/latin-400.css';
 import '@fontsource/alexandria/latin-600.css';
+import './palettes.css';
 import './styles.css';
 import App from './App.jsx';
 
