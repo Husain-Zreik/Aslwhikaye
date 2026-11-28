@@ -221,7 +221,12 @@ export default function App() {
             <p>{BRAND.tagline}</p>
           </div>
           <Socials />
-          <p className="footer__copy">© {new Date().getFullYear()} {BRAND.name} · {BRAND.latin}</p>
+          <div className="footer__bottom">
+            <p className="footer__copy">© {new Date().getFullYear()} {BRAND.name} · {BRAND.latin}</p>
+            <p className="footer__credit">
+              تصميم وتطوير <span className="footer__huzk" dir="ltr">Huzk</span>
+            </p>
+          </div>
         </div>
       </footer>
 

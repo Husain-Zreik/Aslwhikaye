@@ -282,7 +282,15 @@ p { margin: 0; }
 .footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
 .footer__brand { display: block; color: var(--text); font-size: 1.1rem; }
 .footer .socials { color: var(--text); }
-.footer__copy { width: 100%; font-size: .82rem; }
+.footer__bottom {
+    width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px;
+    padding-top: 18px; border-top: 1px solid var(--line); font-size: .82rem;
+}
+.footer__credit { display: flex; align-items: center; gap: 6px; }
+.footer__huzk {
+    font-weight: 800; letter-spacing: .02em; font-size: .9rem;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
 
 /* ── Palette picker (floating, bottom-left) ──────────────────────────── */
 .picker { position: fixed; z-index: 60; bottom: max(18px, env(safe-area-inset-bottom)); left: 18px; direction: rtl; }
