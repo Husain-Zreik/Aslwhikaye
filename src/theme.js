@@ -7,12 +7,11 @@ export const PALETTES = [
   { id: 'modern', name: 'عصري نظيف', hint: 'أبيض، لون باذنجاني واحد', swatches: ['#2D1530', '#FFFFFF', '#C0392B', '#6B2F6E', '#F6F3F7'] },
 ];
 
-// index.html sets both attributes before the first paint; this keeps them in step.
-function read(key, fallback) {
+function read(key) {
   try {
-    return localStorage.getItem(key) || fallback;
+    return localStorage.getItem(key);
   } catch {
-    return fallback;
+    return null;
   }
 }
 function write(key, value) {
@@ -23,25 +22,31 @@ function write(key, value) {
   }
 }
 
+// index.html's inline script sets <html data-palette data-theme> before the first paint.
+// The page is prerendered, so the first render uses the defaults (the same as the HTML);
+// the real choice is read once mounted, and from then on this keeps the attributes in step.
 export function useAppearance() {
-  const root = document.documentElement;
-  const [palette, setPaletteState] = useState(() => root.dataset.palette || read('palette', 'pantry'));
-  const [theme, setThemeState] = useState(() => root.dataset.theme || 'light');
+  const [palette, setPaletteState] = useState('pantry');
+  const [theme, setThemeState] = useState('light');
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    root.dataset.palette = palette;
-    root.dataset.theme = theme;
-  }, [palette, theme, root]);
+    const root = document.documentElement;
+    setPaletteState(root.dataset.palette || 'pantry');
+    setThemeState(root.dataset.theme || 'light');
+    setReady(true);
 
-  // Follow the system until the visitor picks a mode themselves.
-  useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = (e) => {
-      if (!read('theme', '')) setThemeState(e.matches ? 'dark' : 'light');
-    };
+    const onChange = (e) => !read('theme') && setThemeState(e.matches ? 'dark' : 'light');
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    document.documentElement.dataset.palette = palette;
+    document.documentElement.dataset.theme = theme;
+  }, [palette, theme, ready]);
 
   const setPalette = useCallback((id) => {
     write('palette', id);

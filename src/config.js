@@ -1,8 +1,14 @@
-// Brand details in one place. Update the social links here.
+// Brand details in one place.
 export const BRAND = {
   name: 'أصل وحكاية',
   latin: 'Asl w Hikaye',
   tagline: 'مكدوس بيتي على أصوله',
+};
+
+export const SITE = {
+  url: 'https://huzk.site/',
+  country: 'LB',
+  countryName: 'لبنان',
 };
 
 export const SOCIAL = {

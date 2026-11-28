@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { PALETTES } from '../theme.js';
 import { MoonIcon, PaletteIcon, SunIcon } from './Icons.jsx';
 
-export function ThemeToggle({ theme, onToggle }) {
-  const dark = theme === 'dark';
+// Both icons are in the HTML; CSS shows the one for the current mode (no flash before hydration).
+export function ThemeToggle({ onToggle }) {
   return (
-    <button type="button" className="icon-btn" onClick={onToggle} aria-label={dark ? 'الوضع الفاتح' : 'الوضع الداكن'} title={dark ? 'الوضع الفاتح' : 'الوضع الداكن'}>
-      {dark ? <SunIcon /> : <MoonIcon />}
+    <button type="button" className="icon-btn theme-toggle" onClick={onToggle} aria-label="تبديل الوضع الفاتح والداكن" title="فاتح / داكن">
+      <span className="theme-toggle__sun"><SunIcon /></span>
+      <span className="theme-toggle__moon"><MoonIcon /></span>
     </button>
   );
 }

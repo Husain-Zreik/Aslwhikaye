@@ -6,6 +6,7 @@ import {
   BasketIcon, BreadIcon, ChatIcon, DropIcon, FacebookIcon, InstagramIcon, JarIcon, PlateIcon, ShadeIcon, SpoonIcon, TeaIcon,
 } from './components/Icons.jsx';
 import { BRAND, SOCIAL } from './config.js';
+import { FAQ } from './content.js';
 import { useAppearance } from './theme.js';
 
 const SEASON = [
@@ -91,7 +92,10 @@ export default function App() {
     <>
       <header className={`nav ${scrolled ? 'nav--glass' : ''}`}>
         <div className="nav__inner">
-          <a href="#top" className="nav__brand">{BRAND.name}</a>
+          <a href="#top" className="nav__brand">
+            <img src="/favicon.svg" alt="" width="32" height="32" />
+            {BRAND.name}
+          </a>
           <nav className="nav__links" aria-label="الأقسام">
             <a href="#inside">ما بداخله</a>
             <a href="#season">من الموسم</a>
@@ -100,7 +104,7 @@ export default function App() {
           </nav>
           <div className="nav__tools">
             <Socials />
-            <ThemeToggle theme={theme} onToggle={toggleTheme} />
+            <ThemeToggle onToggle={toggleTheme} />
           </div>
         </div>
       </header>
@@ -111,8 +115,10 @@ export default function App() {
           <div className="aura" aria-hidden="true"><i /><i /><i /></div>
           <div className="hero__grid">
             <div className="hero__copy">
-              <p className="kicker">{BRAND.latin} · منتجنا الأول</p>
-              <h1 id="hero-title" className="hero__title"><span className="grad-text">{BRAND.name}</span></h1>
+              <h1 id="hero-title" className="hero__title">
+                <span className="kicker hero__kicker">مكدوس بيتي لبناني · {BRAND.latin}</span>
+                <span className="grad-text">{BRAND.name}</span>
+              </h1>
               <p className="hero__lede">
                 {BRAND.tagline}. باذنجان بلدي محشي بالجوز والفليفلة الحمراء، مغمور بزيت الزيتون، ومحضّر باليد كما
                 تعلّمناه من بيوت جدّاتنا.
@@ -193,6 +199,21 @@ export default function App() {
           </div>
         </section>
 
+        {/* ── FAQ ── */}
+        <section id="faq" className="section">
+          <div className="wrap faq">
+            <Head kicker="أسئلة متكررة" title="عن المكدوس وعنّا." />
+            <div className="faq__list">
+              {FAQ.map(({ q, a }) => (
+                <details key={q} className="faq__item">
+                  <summary><h3>{q}</h3></summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ── Order ── */}
         <section id="order" className="section order">
           <div className="wrap">
@@ -216,15 +237,18 @@ export default function App() {
 
       <footer className="footer">
         <div className="wrap footer__inner">
-          <div>
-            <strong className="footer__brand">{BRAND.name}</strong>
-            <p>{BRAND.tagline}</p>
+          <div className="footer__id">
+            <img src="/favicon.svg" alt="شعار أصل وحكاية" width="44" height="44" loading="lazy" />
+            <div>
+              <strong className="footer__brand">{BRAND.name}</strong>
+              <p>{BRAND.tagline} · مونة لبنانية</p>
+            </div>
           </div>
           <Socials />
           <div className="footer__bottom">
             <p className="footer__copy">© {new Date().getFullYear()} {BRAND.name} · {BRAND.latin}</p>
             <p className="footer__credit">
-              تصميم وتطوير <span className="footer__huzk" dir="ltr">Huzk</span>
+              تصميم وتطوير <a className="footer__huzk" href="https://huzk.site" dir="ltr">Huzk</a>
             </p>
           </div>
         </div>

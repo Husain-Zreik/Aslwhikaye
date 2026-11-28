@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- The share image (public/og.png, 1200×630). To regenerate, from the project root:
+     python -m http.server 4180
+     msedge --headless=new --hide-scrollbars --window-size=1200,630 --virtual-time-budget=3000 \
+            --screenshot=public/og.png http://localhost:4180/brand/og.html -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<style>
+  @font-face { font-family: A; font-weight: 800; src: url(/node_modules/@fontsource/alexandria/files/alexandria-arabic-800-normal.woff2) format("woff2"); }
+  @font-face { font-family: A; font-weight: 400; src: url(/node_modules/@fontsource/alexandria/files/alexandria-arabic-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: A; font-weight: 600; src: url(/node_modules/@fontsource/alexandria/files/alexandria-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative; font-family: A, sans-serif; color: #2B1A1F; background: #F3E7D3;
+    display: grid; grid-template-columns: 1fr 360px; align-items: center; padding: 0 90px; box-sizing: border-box; gap: 40px;
+  }
+  .aura { position: absolute; inset: 0; z-index: -1; filter: blur(70px); }
+  .aura i { position: absolute; border-radius: 50%; }
+  .aura i:nth-child(1) { width: 620px; height: 620px; left: -80px; top: 40px; background: radial-gradient(closest-side, rgba(107,47,110,.30), transparent); }
+  .aura i:nth-child(2) { width: 560px; height: 560px; left: 420px; top: -160px; background: radial-gradient(closest-side, rgba(178,58,43,.18), transparent); }
+  .aura i:nth-child(3) { width: 600px; height: 600px; right: -120px; bottom: -260px; background: radial-gradient(closest-side, rgba(201,154,46,.38), transparent); }
+  .kicker { font-size: 26px; font-weight: 400; color: #A87B1F; margin: 0 0 6px; }
+  h1 { margin: 0; font-size: 116px; white-space: nowrap; line-height: 1.15; font-weight: 800;
+       background: linear-gradient(90deg, #6B2F6E, #B23A2B 55%, #C99A2E); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p { margin: 14px 0 0; font-size: 27px; white-space: nowrap; color: #6E5A55; }
+  .site { margin-top: 34px; display: inline-block; padding: 10px 24px; border-radius: 999px; background: #B23A2B; color: #fff; font-size: 24px; font-weight: 600; direction: ltr; }
+  img { width: 340px; height: 340px; border-radius: 76px; box-shadow: 0 40px 80px -30px rgba(59,31,63,.6); transform: rotate(-4deg); }
+</style>
+</head>
+<body>
+  <div class="aura"><i></i><i></i><i></i></div>
+  <div>
+    <div class="kicker">مكدوس بيتي لبناني</div>
+    <h1>أصل وحكاية</h1>
+    <p>باذنجان بلدي، جوز، فليفلة حمراء، وزيت زيتون</p>
+    <div class="site">huzk.site</div>
+  </div>
+  <img src="/public/favicon.svg" alt="" />
+</body>
+</html>
