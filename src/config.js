@@ -4,8 +4,8 @@ export const BRAND = {
   latin: 'Asl wa Hikayeh',
   tagline: 'مونة لبنانية تقليدية',
   // where it comes from: said when asked (the FAQ, search engines), not on the cover
-  origin: 'البقاع',
-  originLatin: 'the Bekaa',
+  origin: 'جنوب لبنان والبقاع',
+  originLatin: 'South Lebanon and the Bekaa',
   hands: 'من ديات الحج والججة',
 };
 
