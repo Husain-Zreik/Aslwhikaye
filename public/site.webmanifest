@@ -9,7 +9,7 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F7F0E3",
+  "background_color": "#F3E9D2",
   "theme_color": "#3B1F3F",
   "categories": ["food", "shopping"],
   "icons": [

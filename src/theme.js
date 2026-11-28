@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 
 export const PALETTES = [
-  { id: 'pantry', name: 'مونة البيت', hint: 'كريمي دافئ، باذنجاني وفليفلة', swatches: ['#3B1F3F', '#F7F0E3', '#B23A2B', '#C99A2E', '#5E6B2F'] },
-  { id: 'gold', name: 'باذنجان وذهب', hint: 'فاخر، باذنجاني داكن وذهبي', swatches: ['#140A17', '#5B2A6E', '#D4A341', '#F5EBDD', '#A8323E'] },
-  { id: 'olive', name: 'زيتون وفخّار', hint: 'ريفي، أخضر زيتوني وطين', swatches: ['#2A2E17', '#FAF3E6', '#C4572E', '#D9A441', '#6B4226'] },
-  { id: 'modern', name: 'عصري نظيف', hint: 'أبيض، لون باذنجاني واحد', swatches: ['#2D1530', '#FFFFFF', '#C0392B', '#6B2F6E', '#F6F3F7'] },
+  { id: 'paper', name: 'ورق عتيق', hint: 'ورق أصفر، حبر بنّي، أحمر التطريز', swatches: ['#2F2216', '#F3E9D2', '#9E2A22', '#B5832A', '#5B6236'] },
+  { id: 'clay', name: 'طين وزيتون', hint: 'فخّار، كروم زيتون، حجر الضيعة', swatches: ['#2C3119', '#EFE2CC', '#A4522F', '#B8892B', '#55602F'] },
+  { id: 'tatreez', name: 'تطريز', hint: 'كتّان، خيط أحمر وخيط نيلي', swatches: ['#1B2040', '#F6EFE4', '#8E1B2B', '#2F3A66', '#B08A3A'] },
 ];
+export const DEFAULT_PALETTE = 'paper';
 
 function read(key) {
   try {
@@ -26,13 +26,13 @@ function write(key, value) {
 // The page is prerendered, so the first render uses the defaults (the same as the HTML);
 // the real choice is read once mounted, and from then on this keeps the attributes in step.
 export function useAppearance() {
-  const [palette, setPaletteState] = useState('pantry');
+  const [palette, setPaletteState] = useState(DEFAULT_PALETTE);
   const [theme, setThemeState] = useState('light');
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
-    setPaletteState(root.dataset.palette || 'pantry');
+    setPaletteState(root.dataset.palette || DEFAULT_PALETTE);
     setThemeState(root.dataset.theme || 'light');
     setReady(true);
 
