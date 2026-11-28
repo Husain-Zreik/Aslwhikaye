@@ -6,6 +6,6 @@ export const BRAND = {
 };
 
 export const SOCIAL = {
-  facebook: 'https://www.facebook.com/aslwhikaye',
-  instagram: 'https://www.instagram.com/aslwhikaye',
+  facebook: 'https://www.facebook.com/aslwhikaye.lb',
+  instagram: 'https://www.instagram.com/aslwhikaye.lb',
 };
