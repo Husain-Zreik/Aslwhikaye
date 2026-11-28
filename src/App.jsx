@@ -1,6 +1,5 @@
 import Anatomy from './components/Anatomy.jsx';
 import Pricing from './components/Pricing.jsx';
-import Village from './components/Village.jsx';
 import { Divider, Star, arabicNumber } from './components/Ornaments.jsx';
 import { ThemeToggle } from './components/Appearance.jsx';
 import { ArrowIcon, FacebookIcon, InstagramIcon } from './components/Icons.jsx';
@@ -12,21 +11,12 @@ import { useBook } from './book.js';
 // The book's pages, in order. A page is one screen; swipe (or scroll) to turn it.
 const PAGES = [
   { id: 'top', name: 'الغلاف' },
-  { id: 'origin', name: 'الأصل' },
   { id: 'secret', name: 'السرّ' },
-  { id: 'season', name: 'الموسم' },
   { id: 'prices', name: 'الأسعار' },
   { id: 'faq', name: 'أسئلة' },
   { id: 'order', name: 'الخاتمة' },
 ];
 const IDS = PAGES.map((p) => p.id);
-
-const SEASON = [
-  { title: 'منسلقه', text: 'على نار هادية، لحتى يطرى.' },
-  { title: 'منكبسه', text: 'بالملح وتحت التقل، يوم كامل.' },
-  { title: 'منحشيه', text: 'جوز، فلفل أحمر وتوم، بالإيد.' },
-  { title: 'منعتّقه', text: 'بالمرطبان، تحت الزيت، لحتى يستوي.' },
-];
 
 function Socials() {
   return (
@@ -94,7 +84,7 @@ export default function App() {
                 srcSet="/jar-300.webp 300w, /jar.webp 496w"
                 sizes="(max-width: 760px) 42vw, 300px"
                 width="496" height="968"
-                alt="مرطبان مكدوس أصل وحكاية، مونة من جنوب لبنان، الخيام"
+                alt="مرطبان مكدوس أصل وحكاية، مونة لبنانية تقليدية"
                 fetchpriority="high"
               />
             </div>
@@ -119,47 +109,20 @@ export default function App() {
           </div>
         </Leaf>
 
-        {/* ── 1. The origin ── */}
-        <Leaf id="origin" n={1} label="الأصل">
-          <PageHead page="الأصل" title={<>من {BRAND.place}،<br />جنوب لبنان.</>} />
-          <figure className="figure">
-            <Village />
-          </figure>
-          <p className="story">
-            بالضيعة، المونة مش بس أكل: هي الشتوية، ولمّة العيلة، وريحة الباذنجان آخر الصيف. وهيدا المكدوس {BRAND.hands}، متل ما كان دايمًا.
-          </p>
-        </Leaf>
-
-        {/* ── 2. The secret ── */}
-        <Leaf id="secret" n={2} label="السرّ">
+        {/* ── 1. The secret ── */}
+        <Leaf id="secret" n={1} label="السرّ">
           <PageHead page="السرّ" title="ست مكوّنات، ولا شي غيرها." sub="اضغط على المكوّن لتشوفه." />
           <Anatomy />
         </Leaf>
 
-        {/* ── 3. The season ── */}
-        <Leaf id="season" n={3} className="leaf--wine" label="الموسم">
-          <PageHead page="الموسم" title="موسم كامل من الصبر." />
-          <ol className="season">
-            {SEASON.map((s, i) => (
-              <li key={s.title}>
-                <span className="season__n" aria-hidden="true">{arabicNumber(i + 1)}</span>
-                <div>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Leaf>
-
-        {/* ── 4. Prices ── */}
-        <Leaf id="prices" n={4} className="leaf--ledger" label="الأسعار">
+        {/* ── 2. Prices ── */}
+        <Leaf id="prices" n={2} className="leaf--ledger" label="الأسعار">
           <PageHead page="الأسعار" title="اختار مرطبانك." sub="كل مرطبان ١ كغ. الأسعار بالدولار." />
           <Pricing />
         </Leaf>
 
-        {/* ── 5. Questions ── */}
-        <Leaf id="faq" n={5} label="أسئلة">
+        {/* ── 3. Questions ── */}
+        <Leaf id="faq" n={3} label="أسئلة">
           <PageHead page="أسئلة" title="بتسألوا كتير…" />
           <div className="faq">
             {FAQ.map(({ q, a }) => (
@@ -172,7 +135,7 @@ export default function App() {
         </Leaf>
 
         {/* ── The ending ── */}
-        <Leaf id="order" n={6} className="leaf--end" label="الخاتمة">
+        <Leaf id="order" n={4} className="leaf--end" label="الخاتمة">
           <div className="end">
             <img className="end__seal" src="/seal.webp" alt="ختم أصل وحكاية" width="120" height="120" loading="lazy" />
             <h2>وهيك خلصت الحكاية…<br /><span>وبلّشت حكايتك.</span></h2>
@@ -184,7 +147,7 @@ export default function App() {
             <p className="the-end" aria-hidden="true"><Star /> تمّت <Star /></p>
             <footer className="colophon">
               <Socials />
-              <p>© {new Date().getFullYear()} {BRAND.name} · {BRAND.latin} · {BRAND.place}، جنوب لبنان</p>
+              <p>© {new Date().getFullYear()} {BRAND.name} · {BRAND.latin} · مونة لبنانية</p>
               <p className="colophon__credit">تصميم وتطوير <a className="colophon__huzk" href="https://huzk.site" dir="ltr">Huzk</a></p>
             </footer>
           </div>

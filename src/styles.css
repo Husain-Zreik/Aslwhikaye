@@ -1,9 +1,9 @@
 /* أصل وحكاية — a book you swipe. One screen per page; the next page comes from the left, as in
-   an Arabic book. Colours from palettes.css (the jar label). Type like the label: Noto Naskh
-   Arabic, Cinzel for the Latin name; Alexandria for prices and buttons. */
+   an Arabic book. Colours from palettes.css (the jar label). Type: Alexandria throughout;
+   Cinzel only for the Latin name, as on the label. */
 
 :root {
-    --font-ar: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif;
+    --font-ar: "Alexandria", "Segoe UI", Tahoma, system-ui, sans-serif;
     --font-latin: "Cinzel", "Times New Roman", serif;
     --font-ui: "Alexandria", "Segoe UI", Tahoma, system-ui, sans-serif;
     --bar-h: 60px;
@@ -17,7 +17,7 @@ html, body { height: 100%; }
 html { -webkit-text-size-adjust: 100%; }
 body {
     margin: 0; overflow: hidden; /* the book scrolls sideways, not the page */
-    font-family: var(--font-ar); font-size: 17px; line-height: 1.85;
+    font-family: var(--font-ar); font-size: 16px; line-height: 1.75;
     color: var(--text); background: var(--bg);
     -webkit-font-smoothing: antialiased;
 }
@@ -29,7 +29,7 @@ body::before {
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
-h1, h2, h3 { margin: 0; line-height: 1.4; font-weight: 700; }
+h1, h2, h3 { margin: 0; line-height: 1.35; font-weight: 800; }
 p { margin: 0; }
 
 /* ── Ornaments ───────────────────────────────────────────────────────── */
@@ -117,7 +117,7 @@ p { margin: 0; }
 /* ── Page heads ──────────────────────────────────────────────────────── */
 .ph { text-align: center; margin-bottom: 18px; }
 .ph__label { display: inline-flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 600; color: var(--primary); }
-.ph h2 { margin-top: 2px; font-size: clamp(1.8rem, 7vw, 2.6rem); line-height: 1.45; }
+.ph h2 { margin-top: 2px; font-size: clamp(1.6rem, 6.4vw, 2.4rem); line-height: 1.4; }
 .ph__sub { margin-top: 4px; font-size: 1.05rem; color: var(--text-2); }
 .story { font-size: 1.15rem; line-height: 2; text-align: center; color: var(--text); }
 
@@ -149,8 +149,8 @@ p { margin: 0; }
 .cover__copy > :nth-child(5) { animation-delay: .5s; }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 .cover__title { display: block; }
-.cover__kicker { display: block; font-size: 1rem; font-weight: 600; color: var(--accent-2); }
-.cover__name { display: block; font-size: clamp(3.2rem, 12vw, 6rem); line-height: 1.3; color: var(--primary); }
+.cover__kicker { display: block; margin-bottom: 10px; font-size: 1rem; font-weight: 600; line-height: 1.5; color: var(--accent-2); }
+.cover__name { display: block; font-size: clamp(3rem, 12vw, 5.6rem); font-weight: 800; line-height: 1.3; color: var(--primary); }
 [data-theme="dark"] .cover__name { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .cover__latin { display: flex; align-items: center; justify-content: center; gap: 12px; font-family: var(--font-latin); font-weight: 500; font-size: clamp(.8rem, 2.4vw, 1.05rem); letter-spacing: .32em; color: var(--text-2); }
 .cover__latin::before, .cover__latin::after { content: ""; width: 34px; height: 1px; background: currentColor; opacity: .6; }
@@ -166,11 +166,7 @@ p { margin: 0; }
 .swipe-hint__hand svg { width: 18px; height: 18px; }
 @keyframes nudge { 0%, 100% { transform: translateX(0); } 40% { transform: translateX(-10px); } }
 
-/* ── 1. Origin ───────────────────────────────────────────────────────── */
-.figure { margin: 0 auto 16px; max-width: 440px; color: var(--text); }
-.village { width: 100%; height: auto; }
-
-/* ── 2. The secret ───────────────────────────────────────────────────── */
+/* ── 1. The secret ───────────────────────────────────────────────────── */
 .anat__art { width: 100%; max-width: 420px; height: auto; margin: 0 auto 16px; }
 .anat__art .part { transition: opacity .35s, filter .35s; }
 .anat__art[data-active] .part { opacity: .2; filter: saturate(.3); }
@@ -182,25 +178,13 @@ p { margin: 0; }
 .anat__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .chip {
     padding: 8px 18px; border-radius: 999px; cursor: pointer;
-    font-family: var(--font-ar); font-size: 1.05rem; font-weight: 600;
+    font-family: var(--font-ar); font-size: 1rem; font-weight: 600;
     border: 1.5px solid var(--line); background: var(--surface); transition: background-color .2s, color .2s, border-color .2s;
 }
 .chip:hover { border-color: var(--primary); }
 .chip.is-active { color: var(--on-primary); background: var(--primary); border-color: var(--primary); }
 
-/* ── 3. The season (wine page) ───────────────────────────────────────── */
-.leaf--wine { --page-bg: var(--deep); color: var(--deep-text); }
-.leaf--wine .ph__label { color: color-mix(in srgb, var(--deep-text) 75%, var(--j3)); }
-.leaf--wine .star { color: var(--j3); }
-.leaf--wine .leaf__no { color: var(--deep-text-2); }
-.season { list-style: none; margin: 8px auto 0; padding: 0; max-width: 420px; position: relative; display: grid; gap: 14px; }
-.season::before { content: ""; position: absolute; top: 22px; bottom: 22px; inset-inline-start: 21px; width: 2px; background: repeating-linear-gradient(color-mix(in srgb, var(--deep-text) 55%, transparent) 0 7px, transparent 7px 12px); }
-.season li { position: relative; display: flex; gap: 18px; align-items: center; }
-.season__n { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-weight: 700; font-size: 1.25rem; color: var(--deep); background: var(--deep-text); }
-.season h3 { font-size: 1.4rem; line-height: 1.4; }
-.season p { color: var(--deep-text-2); font-size: 1.08rem; line-height: 1.7; }
-
-/* ── 4. Prices (the label's paper) ───────────────────────────────────── */
+/* ── 2. Prices (the label's paper) ───────────────────────────────────── */
 .leaf--ledger { --page-bg: var(--bg-alt); }
 .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }
 .plan {
@@ -229,7 +213,7 @@ p { margin: 0; }
 .plan__note { margin: 8px 0 12px; padding: 1px 12px; border-radius: 999px; font-size: .95rem; font-weight: 600; color: var(--text); background: color-mix(in srgb, var(--j3) 28%, transparent); }
 .plan__cta { margin-top: auto; width: 100%; padding: 12px 10px; }
 
-/* ── 5. Questions ────────────────────────────────────────────────────── */
+/* ── 3. Questions ────────────────────────────────────────────────────── */
 .faq { display: grid; gap: 8px; }
 .faq__item { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .faq__item[open] { border-color: color-mix(in srgb, var(--primary) 45%, var(--line)); }
@@ -289,7 +273,6 @@ p { margin: 0; }
     .cover__divider { margin: 6px auto; }
     .cover__line { font-size: 1.05rem; }
     .swipe-hint { margin-top: 10px; }
-    .story { font-size: 1.08rem; }
 }
 /* shorter phones (360×740, iPhone SE): every page still fits one screen */
 @media (max-height: 780px) and (max-width: 760px) {
